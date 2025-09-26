@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ragini | Interactive Celebration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #e91e63;
+            --secondary: #9c27b0;
+            --accent: #ff9800;
+            --light: #f8bbd0;
+            --dark: #880e4f;
+            --text: #333;
+            --white: #ffffff;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --glow: 0 0 20px rgba(233, 30, 99, 0.7);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23ff4081" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>'), auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 60px 0;
+            position: relative;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s ease;
+        }
+        
+        header:hover {
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem;
+            color: var(--light);
+            text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 30px var(--primary);
+            margin-bottom: 10px;
+            animation: glow 2s infinite alternate;
+            transition: transform 0.3s;
+        }
+        
+        h1:hover {
+            transform: scale(1.05);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--light);
+        }
+        
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.7s;
+        }
+        
+        .hero:hover::before {
+            left: 100%;
+        }
+        
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .birthday-girl {
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid var(--white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3), var(--glow);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+        
+        .birthday-girl:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4), 0 0 30px rgba(255, 215, 79, 0.8);
+        }
+        
+        .birthday-girl::before {
+            content: "🎀";
+            font-size: 120px;
+            position: absolute;
+            filter: drop-shadow(0 0 10px rgba(0,0,0,0.3));
+        }
+        
+        .birthday-girl::after {
+            content: "Ragini";
+            position: absolute;
+            bottom: -40px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--light);
+            text-shadow: 0 0 10px var(--primary);
+        }
+        
+        /* Interactive Elements */
+        .interactive-section {
+            text-align: center;
+            margin: 60px 0;
+        }
+        
+        .interactive-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--light);
+            text-shadow: 0 0 10px var(--primary);
+        }
+        
+        .interactive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .interactive-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .interactive-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+        
+        .interactive-card:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .interactive-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3), var(--glow);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .interactive-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: var(--accent);
+            filter: drop-shadow(0 0 10px rgba(255, 152, 0, 0.7));
+        }
+        
+        /* Cake Section */
+        .cake-section {
+            text-align: center;
+            margin: 60px 0;
+            position: relative;
+        }
+        
+        .cake-container {
+            display: inline-block;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .cake-container:hover {
+            transform: scale(1.05);
+        }
+        
+        .cake {
+            width: 200px;
+            height: 100px;
+            background: linear-gradient(#8d6e63, #5d4037);
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        
+        .cake::after {
+            content: "";
+            position: absolute;
+            top: -20px;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(var(--primary), var(--light));
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .candle {
+            width: 10px;
+            height: 40px;
+            background: var(--accent);
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px 5px 0 0;
+            z-index: 2;
+            box-shadow: 0 0 10px var(--accent);
+        }
+        
+        .flame {
+            width: 15px;
+            height: 25px;
+            background: #ff9800;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -70px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: flicker 0.8s infinite alternate;
+            z-index: 1;
+            box-shadow: 0 0 20px #ff9800;
+        }
+        
+        .instruction {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: var(--light);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px 20px 0 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+        
+        .copyright {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 30px var(--primary); }
+            to { text-shadow: 0 0 15px var(--primary), 0 0 25px var(--primary), 0 0 35px var(--primary), 0 0 45px var(--secondary); }
+        }
+        
+        @keyframes flicker {
+            0% { opacity: 0.8; transform: translateX(-50%) scale(1); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Visual Effects */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: particle-float linear forwards;
+        }
+        
+        @keyframes particle-float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        .explosion {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: explosion-anim 0.5s forwards;
+        }
+        
+        @keyframes explosion-anim {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+        
+        .ripple {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(0);
+            animation: ripple-anim 0.6s linear;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        @keyframes ripple-anim {
+            to { transform: scale(4); opacity: 0; }
+        }
+        
+        .firework {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: firework-anim 1s forwards;
+        }
+        
+        @keyframes firework-anim {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            50% { transform: translateY(30vh) scale(1); opacity: 1; }
+            100% { transform: translateY(0) scale(1.5); opacity: 0; }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .subtitle { font-size: 1.2rem; }
+            .hero { flex-direction: column; }
+            .hero-content, .hero-image { width: 100%; }
+            .birthday-girl { width: 220px; height: 220px; }
+            .birthday-girl::before { font-size: 80px; }
+            .interactive-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Happy Birthday Ragini!</h1>
+            <p class="subtitle">Click anywhere on the page to unleash magical birthday effects!</p>
+        </header>
+        
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Celebrating You!</h2>
+                <p>Today is all about you, Ragini! We've created this interactive experience to make your birthday truly special. Every click on this page will trigger beautiful visual effects to celebrate your special day.</p>
+                <p>Explore different sections and click everywhere to discover surprises and animations!</p>
+                <div style="margin-top: 30px;">
+                    <button id="surpriseBtn" style="background: linear-gradient(45deg, var(--primary), var(--secondary)); color: white; border: none; padding: 15px 30px; border-radius: 50px; font-size: 1.2rem; cursor: pointer; box-shadow: var(--glow); transition: all 0.3s;">
+                        <i class="fas fa-gift"></i> Special Birthday Surprise!
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="birthday-girl floating"></div>
+            </div>
+        </section>
+        
+        <section class="interactive-section">
+            <h2 class="interactive-title">Interactive Birthday Wishes</h2>
+            <p>Click on any card below to reveal special birthday wishes with amazing effects!</p>
+            
+            <div class="interactive-grid">
+                <div class="interactive-card" data-effect="hearts">
+                    <div class="interactive-icon">❤️</div>
+                    <h3>Hearts & Love</h3>
+                    <p>Click for a shower of hearts and loving wishes</p>
+                </div>
+                
+                <div class="interactive-card" data-effect="stars">
+                    <div class="interactive-icon">⭐</div>
+                    <h3>Starry Wishes</h3>
+                    <p>Click for a celestial celebration</p>
+                </div>
+                
+                <div class="interactive-card" data-effect="confetti">
+                    <div class="interactive-icon">🎉</div>
+                    <h3>Confetti Explosion</h3>
+                    <p>Click for the ultimate party effect</p>
+                </div>
+                
+                <div class="interactive-card" data-effect="fireworks">
+                    <div class="interactive-icon">🎆</div>
+                    <h3>Fireworks Display</h3>
+                    <p>Click for a spectacular fireworks show</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="cake-section">
+            <h2 class="interactive-title">Make a Birthday Wish!</h2>
+            <div class="cake-container" id="cakeContainer">
+                <div class="cake">
+                    <div class="candle">
+                        <div class="flame" id="flame"></div>
+                    </div>
+                </div>
+            </div>
+            <p class="instruction">Click on the cake to blow out the candles and make your wish!</p>
+            <p id="wishMessage" style="margin-top: 10px; font-size: 1.5rem; color: var(--accent); font-weight: 600; text-shadow: 0 0 10px rgba(255, 152, 0, 0.7);"></p>
+        </section>
+        
+        <footer>
+            <div class="footer-logo">happybirthdayragini.com</div>
+            <p>An Interactive Birthday Celebration for Ragini</p>
+            <p class="copyright">© 2023 Happy Birthday Ragini | Click anywhere for effects!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Visual effects on click
+        document.addEventListener('click', function(e) {
+            createRipple(e.clientX, e.clientY);
+            
+            // Random effect based on position
+            const random = Math.random();
+            if (random < 0.3) {
+                createParticles(e.clientX, e.clientY, 'heart', 10);
+            } else if (random < 0.6) {
+                createParticles(e.clientX, e.clientY, 'star', 15);
+            } else if (random < 0.8) {
+                createExplosion(e.clientX, e.clientY);
+            } else {
+                createFirework(e.clientX, e.clientY);
+            }
+        });
+        
+        // Ripple effect
+        function createRipple(x, y) {
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        }
+        
+        // Particle effects
+        function createParticles(x, y, type, count) {
+            const particles = [];
+            const colors = type === 'heart' ? 
+                ['#e91e63', '#f44336', '#ff4081', '#f8bbd0'] : 
+                ['#ffd54f', '#ffeb3b', '#fff176', '#ffff8d'];
+            
+            const symbols = type === 'heart' ? ['❤️', '💖', '💗', '💓'] : ['⭐', '🌟', '✨', '💫'];
+            
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.color = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                particle.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                
+                // Random direction
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 100 + 50;
+                const targetX = x + Math.cos(angle) * distance;
+                const targetY = y - Math.sin(angle) * distance;
+                
+                particle.style.setProperty('--target-x', targetX + 'px');
+                particle.style.setProperty('--target-y', targetY + 'px');
+                
+                document.body.appendChild(particle);
+                particles.push(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 2000);
+            }
+            
+            return particles;
+        }
+        
+        // Explosion effect
+        function createExplosion(x, y) {
+            const explosion = document.createElement('div');
+            explosion.className = 'explosion';
+            explosion.style.left = x + 'px';
+            explosion.style.top = y + 'px';
+            explosion.style.width = '100px';
+            explosion.style.height = '100px';
+            explosion.style.background = 'radial-gradient(circle, rgba(255,215,79,0.8) 0%, rgba(233,30,99,0.8) 100%)';
+            explosion.style.borderRadius = '50%';
+            
+            document.body.appendChild(explosion);
+            
+            setTimeout(() => {
+                explosion.remove();
+            }, 500);
+        }
+        
+        // Firework effect
+        function createFirework(x, y) {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = x + 'px';
+            firework.style.top = y + 'px';
+            firework.style.width = '10px';
+            firework.style.height = '10px';
+            firework.style.background = 'radial-gradient(circle, #ffd54f 0%, #ff9800 100%)';
+            firework.style.borderRadius = '50%';
+            firework.style.boxShadow = '0 0 20px #ffd54f';
+            
+            document.body.appendChild(firework);
+            
+            // Create particles after explosion
+            setTimeout(() => {
+                createParticles(x, y, 'star', 30);
+            }, 500);
+            
+            setTimeout(() => {
+                firework.remove();
+            }, 1000);
+        }
+        
+        // Interactive cards
+        const interactiveCards = document.querySelectorAll('.interactive-card');
+        interactiveCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const effect = this.getAttribute('data-effect');
+                
+                // Get center of card
+                const rect = this.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+                
+                // Trigger different effects based on card type
+                switch(effect) {
+                    case 'hearts':
+                        createParticles(x, y, 'heart', 25);
+                        break;
+                    case 'stars':
+                        createParticles(x, y, 'star', 25);
+                        break;
+                    case 'confetti':
+                        for (let i = 0; i < 5; i++) {
+                            setTimeout(() => {
+                                createExplosion(x + Math.random() * 100 - 50, y + Math.random() * 100 - 50);
+                            }, i * 100);
+                        }
+                        break;
+                    case 'fireworks':
+                        for (let i = 0; i < 3; i++) {
+                            setTimeout(() => {
+                                createFirework(x + Math.random() * 200 - 100, y + Math.random() * 200 - 100);
+                            }, i * 300);
+                        }
+                        break;
+                }
+                
+                // Add glow effect to card
+                this.style.boxShadow = '0 0 30px rgba(255, 215, 79, 0.8)';
+                setTimeout(() => {
+                    this.style.boxShadow = '';
+                }, 1000);
+            });
+        });
+        
+        // Cake interaction
+        const cakeContainer = document.getElementById('cakeContainer');
+        const flame = document.getElementById('flame');
+        const wishMessage = document.getElementById('wishMessage');
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        
+        let candleLit = true;
+        
+        cakeContainer.addEventListener('click', function(e) {
+            e.stopPropagation(); // Prevent triggering the document click event
+            
+            if (candleLit) {
+                flame.style.animation = 'none';
+                flame.style.opacity = '0';
+                candleLit = false;
+                
+                // Create multiple explosion effects
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        createExplosion(e.clientX + Math.random() * 100 - 50, e.clientY + Math.random() * 100 - 50);
+                    }, i * 100);
+                }
+                
+                wishMessage.textContent = "Your wish will come true! 🎉";
+                
+                // Relight candle after 5 seconds
+                setTimeout(() => {
+                    flame.style.animation = 'flicker 0.8s infinite alternate';
+                    flame.style.opacity = '1';
+                    candleLit = true;
+                    wishMessage.textContent = "";
+                }, 5000);
+            }
+        });
+        
+        // Surprise button
+        surpriseBtn.addEventListener('click', function(e) {
+            e.stopPropagation(); // Prevent triggering the document click event
+            
+            // Create massive effect
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    createFirework(
+                        Math.random() * window.innerWidth,
+                        Math.random() * window.innerHeight
+                    );
+                }, i * 200);
+            }
+            
+            // Change button text temporarily
+            const originalText = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-star"></i> Surprise Activated! 🎊';
+            this.style.background = 'linear-gradient(45deg, #ffd54f, #ff9800)';
+            
+            setTimeout(() => {
+                this.innerHTML = originalText;
+                this.style.background = 'linear-gradient(45deg, var(--primary), var(--secondary))';
+            }, 3000);
+        });
+        
+        // Initial effects when page loads
+        window.addEventListener('load', function() {
+            // Create welcome effects
+            setTimeout(() => {
+                createParticles(window.innerWidth / 2, window.innerHeight / 2, 'star', 30);
+            }, 1000);
+            
+            setTimeout(() => {
+                createFirework(window.innerWidth / 4, window.innerHeight / 3);
+                createFirework(window.innerWidth * 3/4, window.innerHeight / 3);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
